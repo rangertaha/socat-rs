@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>socat-rs</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }
+  code, pre { font-family: ui-monospace, monospace; }
+  pre { background: #f4f4f4; padding: 0.8rem; overflow-x: auto; border-radius: 4px; }
+  img { max-width: 100%; border-radius: 6px; }
+  .badges img { height: 20px; vertical-align: middle; margin: 2px; border-radius: 0; }
+  table { border-collapse: collapse; }
+  td { padding: 4px; vertical-align: top; }
+  h2 { margin-top: 2rem; }
+</style>
+</head>
+<body>
+<h1>socat-rs</h1>
+<p class="badges">
+<a href="https://github.com/rangertaha/socat-rs/actions/workflows/release.yml"><img src="https://github.com/rangertaha/socat-rs/actions/workflows/release.yml/badge.svg" alt="Build"></a>
+<a href="https://rangertaha.github.io/socat-rs/"><img src="https://img.shields.io/endpoint?url=https://rangertaha.github.io/socat-rs/coverage.json" alt="Coverage"></a>
+<a href="https://github.com/rangertaha/socat-rs/releases/latest"><img src="https://img.shields.io/github/v/release/rangertaha/socat-rs" alt="Release"></a>
+<a href="https://crates.io/crates/socat-rs"><img src="https://img.shields.io/crates/v/socat-rs.svg" alt="crates.io"></a>
+<a href="https://rangertaha.github.io/socat-rs/"><img src="https://img.shields.io/badge/docs-site-blue.svg" alt="Docs"></a>
+<a href="https://github.com/rangertaha/socat-rs/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+<a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/rust-1.88%2B-orange.svg" alt="Rust 1.88+"></a>
+<a href="https://deps.rs/repo/github/rangertaha/socat-rs"><img src="https://deps.rs/repo/github/rangertaha/socat-rs/status.svg" alt="Dependencies"></a>
+<a href="https://github.com/rangertaha/socat-rs/releases"><img src="https://img.shields.io/github/downloads/rangertaha/socat-rs/total" alt="Downloads"></a>
+<a href="https://github.com/rangertaha/socat-rs/stargazers"><img src="https://img.shields.io/github/stars/rangertaha/socat-rs" alt="Stars"></a>
+</p>
+
+<p>A Rust rewrite of a subset of socat. It relays bytes in both directions
+between two addresses written in socat's syntax, TYPE:params,option=value, and
+takes socat's command line: TCP and UDP over IPv4 and IPv6, unix and abstract
+sockets, TLS clients and servers, standard input and output, files, pipes,
+pseudo terminals and programs, with fork, half-close and socat's -v and -x
+dumps.</p>
+
+<img src="images/socat-rs.png" alt="socat-rs relaying TCP on loopback with -x -v and -d">
+
+<p>EXEC and SYSTEM run commands, and listeners accept connections from anyone
+who can reach the port. TCP-LISTEN binds to every address unless bind= is
+given, so run it with care.</p>
+
+<h2>Install</h2>
+<p>From the <a href="https://github.com/rangertaha/socat-rs/releases">Releases</a> page, for x86_64 or aarch64 (static binaries):</p>
+<pre>sudo dpkg -i socat-rs_0.1.0-1_amd64.deb      # or _arm64.deb
+sudo rpm -i socat-rs-0.1.0-1.x86_64.rpm      # or .aarch64.rpm</pre>
+<p>From crates.io or source:</p>
+<pre>cargo install socat-rs
+# or
+git clone https://github.com/rangertaha/socat-rs &amp;&amp; cd socat-rs &amp;&amp; cargo build --release</pre>
+
+<h2>Usage</h2>
+<pre>$ socat-rs TCP-LISTEN:8000,bind=127.0.0.1,fork 'SYSTEM:tr a-z A-Z' &amp;
+$ echo hello | socat-rs - TCP:127.0.0.1:8000
+HELLO
+
+$ socat-rs -u OPEN:in.bin CREATE:out.bin                 # copy a file
+$ socat-rs -x -v - TCP:127.0.0.1:8000                    # dump the data
+$ socat-rs - OPENSSL:localhost:8443,cafile=cert.pem      # TLS client
+$ socat-rs OPENSSL-LISTEN:8443,bind=127.0.0.1,cert=cert.pem,key=key.pem,verify=0 PIPE
+$ socat-rs UNIX-LISTEN:app.sock,fork EXEC:date           # unix socket service
+$ socat-rs PTY,link=ttyV0,raw,echo=0 PTY,link=ttyV1,raw,echo=0
+$ socat-rs -T 5 UDP-LISTEN:5353,bind=127.0.0.1 PIPE      # UDP echo</pre>
+<p>When one side reaches EOF, the other side's sending direction is shut
+down and socat-rs waits up to -t seconds (default 0.5) for the rest. The exit
+status is 0 when the transfer ends normally and 1 on errors.</p>
+
+<h2>Supported addresses</h2>
+<p>STDIO (-), STDIN, STDOUT, OPEN, CREATE, GOPEN, PIPE, EXEC, SYSTEM, PTY,
+TCP, TCP4, TCP6, TCP-LISTEN, TCP4-LISTEN, TCP6-LISTEN, UDP, UDP-LISTEN,
+UDP-SENDTO, UDP-RECVFROM, UNIX-CONNECT, UNIX-LISTEN, UNIX-CLIENT,
+ABSTRACT-CONNECT, ABSTRACT-LISTEN, ABSTRACT-CLIENT, OPENSSL and
+OPENSSL-LISTEN. Other socat address types and options are reported as not
+supported yet.</p>
+
+<h2>Compared with socat</h2>
+<p>A clean-room reimplementation, written from the socat man page and
+black-box comparison rather than socat's source. On loopback scenarios the
+transferred bytes, exit status and -x and -v dumps match socat 1.8.0.3 in
+every case of the comparison script, with socat and socat-rs on either end:
+pipes, files, EXEC and SYSTEM, half-close, TCP, TCP6, UDP, unix and abstract
+sockets and TLS. TLS is done with rustls, and fork works on TCP, unix,
+abstract and TLS listeners.</p>
+
+<p>Source, changelog and issues are on
+<a href="https://github.com/rangertaha/socat-rs">GitHub</a>.</p>
+</body>
+</html>
