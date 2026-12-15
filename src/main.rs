@@ -1,3 +1,4 @@
 fn main() {
-    println!("Hello, world!");
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    std::process::exit(socat_rs::run(&args));
 }
