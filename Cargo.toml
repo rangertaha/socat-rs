@@ -2,5 +2,59 @@
 name = "socat-rs"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+description = "Relay bytes between two addresses (TCP, UDP, unix sockets, TLS, files, pipes, ptys and programs) with socat's command line."
+authors = ["Rangertaha"]
+readme = "README.md"
+repository = "https://github.com/rangertaha/socat-rs"
+homepage = "https://rangertaha.github.io/socat-rs/"
+keywords = ["socat", "netcat", "relay", "tls", "cli"]
+categories = ["command-line-utilities", "network-programming"]
+exclude = ["docs/", "scripts/", ".github/"]
+
+[[bin]]
+name = "socat-rs"
+path = "src/main.rs"
 
 [dependencies]
+clap = { version = "4", features = ["string"] }
+clap_complete = "4"
+clap_mangen = "0.3"
+libc = "0.2"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+rustls-native-certs = "0.8"
+rustls-webpki = { version = "0.103", default-features = false, features = ["std"] }
+socket2 = { version = "0.6", features = ["all"] }
+
+[dev-dependencies]
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "pem", "ring"] }
+tempfile = "3"
+
+[package.metadata.deb]
+maintainer = "Rangertaha"
+copyright = "2026 Rangertaha"
+license-file = ["LICENSE", "0"]
+section = "net"
+priority = "optional"
+extended-description = "A Rust rewrite of a subset of socat. Relays bytes in both directions between two addresses given in socat's syntax: TCP and UDP over IPv4 and IPv6, unix and abstract sockets, TLS clients and servers, standard input and output, files, named and unnamed pipes, pseudo terminals and child programs. Supports listeners with fork, half-close with the -t timeout, -T, -u, -U and the -v and -x data dumps."
+assets = [
+    ["target/release/socat-rs", "usr/bin/", "755"],
+    ["README.md", "usr/share/doc/socat-rs/README.md", "644"],
+    ["LICENSE", "usr/share/doc/socat-rs/LICENSE", "644"],
+    ["target/dist/socat-rs.1", "usr/share/man/man1/socat-rs.1", "644"],
+    ["target/dist/socat-rs.bash", "usr/share/bash-completion/completions/socat-rs", "644"],
+    ["target/dist/_socat-rs", "usr/share/zsh/vendor-completions/_socat-rs", "644"],
+    ["target/dist/socat-rs.fish", "usr/share/fish/vendor_completions.d/socat-rs.fish", "644"],
+]
+
+[package.metadata.generate-rpm]
+assets = [
+    { source = "target/release/socat-rs", dest = "/usr/bin/socat-rs", mode = "755" },
+    { source = "README.md", dest = "/usr/share/doc/socat-rs/README.md", mode = "644" },
+    { source = "LICENSE", dest = "/usr/share/doc/socat-rs/LICENSE", mode = "644" },
+    { source = "target/dist/socat-rs.1", dest = "/usr/share/man/man1/socat-rs.1", mode = "644" },
+    { source = "target/dist/socat-rs.bash", dest = "/usr/share/bash-completion/completions/socat-rs", mode = "644" },
+    { source = "target/dist/_socat-rs", dest = "/usr/share/zsh/site-functions/_socat-rs", mode = "644" },
+    { source = "target/dist/socat-rs.fish", dest = "/usr/share/fish/vendor_completions.d/socat-rs.fish", mode = "644" },
+]
