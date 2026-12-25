@@ -249,7 +249,7 @@ Other differences:
 ## Documentation
 
 The docs site at https://rangertaha.github.io/socat-rs/ is published by the
-Pages workflow when a release is tagged. `socat-rs -h` and the man page in
+Pages workflow when it is run by hand. `socat-rs -h` and the man page in
 the packages list every option and address type. See also
 [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and the
 [CHANGELOG](CHANGELOG.md).
