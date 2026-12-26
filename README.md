@@ -1,6 +1,7 @@
 # socat-rs
 
 [![Build](https://github.com/rangertaha/socat-rs/actions/workflows/release.yml/badge.svg)](https://github.com/rangertaha/socat-rs/actions/workflows/release.yml)
+[![Release](https://img.shields.io/github/v/release/rangertaha/socat-rs)](https://github.com/rangertaha/socat-rs/releases/latest)
 [![crates.io](https://img.shields.io/crates/v/socat-rs.svg)](https://crates.io/crates/socat-rs)
 [![Docs](https://img.shields.io/badge/docs-guide-blue.svg)](docs/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -40,8 +41,6 @@ From crates.io:
 ```bash
 cargo install socat-rs
 ```
-
-There is no GitHub release yet. Until there is one, build the packages below with `make deb rpm` (needs cargo-deb and cargo-generate-rpm).
 
 Download the `.deb`, `.rpm` or tarball for x86_64 or aarch64 from the
 [Releases](https://github.com/rangertaha/socat-rs/releases) page. All of them
