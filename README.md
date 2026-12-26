@@ -1,14 +1,12 @@
 # socat-rs
 
 [![Build](https://github.com/rangertaha/socat-rs/actions/workflows/release.yml/badge.svg)](https://github.com/rangertaha/socat-rs/actions/workflows/release.yml)
-[![Coverage](https://img.shields.io/endpoint?url=https://rangertaha.github.io/socat-rs/coverage.json)](https://rangertaha.github.io/socat-rs/)
-[![Release](https://img.shields.io/github/v/release/rangertaha/socat-rs)](https://github.com/rangertaha/socat-rs/releases/latest)
 [![crates.io](https://img.shields.io/crates/v/socat-rs.svg)](https://crates.io/crates/socat-rs)
-[![Docs](https://img.shields.io/badge/docs-site-blue.svg)](https://rangertaha.github.io/socat-rs/)
+[![Docs](https://img.shields.io/badge/docs-guide-blue.svg)](docs/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org)
 [![Dependencies](https://deps.rs/repo/github/rangertaha/socat-rs/status.svg)](https://deps.rs/repo/github/rangertaha/socat-rs)
-[![Downloads](https://img.shields.io/github/downloads/rangertaha/socat-rs/total)](https://github.com/rangertaha/socat-rs/releases)
+[![Downloads](https://img.shields.io/crates/d/socat-rs.svg)](https://crates.io/crates/socat-rs)
 [![Stars](https://img.shields.io/github/stars/rangertaha/socat-rs)](https://github.com/rangertaha/socat-rs/stargazers)
 
 A Rust rewrite of a subset of socat. It relays bytes in both directions
@@ -37,6 +35,14 @@ is given, so use `bind=127.0.0.1` for local tests and run it with care.
 
 ## Installation
 
+From crates.io:
+
+```bash
+cargo install socat-rs
+```
+
+There is no GitHub release yet. Until there is one, build the packages below with `make deb rpm` (needs cargo-deb and cargo-generate-rpm).
+
 Download the `.deb`, `.rpm` or tarball for x86_64 or aarch64 from the
 [Releases](https://github.com/rangertaha/socat-rs/releases) page. All of them
 hold a static binary, so they install on any distribution release.
@@ -45,12 +51,6 @@ hold a static binary, so they install on any distribution release.
 sudo dpkg -i socat-rs_0.1.0-1_amd64.deb      # or _arm64.deb
 # or
 sudo rpm -i socat-rs-0.1.0-1.x86_64.rpm      # or .aarch64.rpm
-```
-
-From crates.io:
-
-```bash
-cargo install socat-rs
 ```
 
 From source:

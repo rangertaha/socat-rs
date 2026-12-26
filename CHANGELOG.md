@@ -35,5 +35,5 @@ All notable changes to this project are kept here. The format follows
   end-to-end tests on loopback addresses and unix sockets, and a
   side-by-side comparison with socat.
 
-[Unreleased]: https://github.com/rangertaha/socat-rs/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/rangertaha/socat-rs/releases/tag/v0.1.0
+[Unreleased]: https://github.com/rangertaha/socat-rs/commits/main
+[0.1.0]: https://crates.io/crates/socat-rs/0.1.0
