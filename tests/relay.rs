@@ -330,14 +330,17 @@ fn exec_with_pty() {
     let out = run(
         &[
             "-",
-            "SYSTEM:test -t 0 && tty && ps -o tty= -p $$,pty,setsid,ctty,stderr",
+            "SYSTEM:test -t 0 && tty && echo && ps -o tty= -p $$,pty,setsid,ctty,stderr",
         ],
         b"",
     );
     let text = out.text();
     assert!(text.starts_with("/dev/pts/"), "{out:?}");
+    // The echo is for uutils' tty, which prints no newline. With the others
+    // it leaves an empty line.
     assert!(
         text.lines()
+            .filter(|l| !l.trim().is_empty())
             .nth(1)
             .is_some_and(|l| l.trim().starts_with("pts/")),
         "{out:?}"
